@@ -11,6 +11,10 @@ Le nom vient du carnet où l'épicier du quartier note les achats à crédit.
 Projet de Base de données avancée 1, Master professionnel Génie logiciel, ISIMM, 2026-2027.
 Kmala Youssef
 
+- [Vidéo de démonstration](demo.mp4)
+- [Rapport](docs/rapport.pdf)
+- [Cahier des charges](docs/cahier_des_charges.pdf)
+
 ## Ce qui se passe quand on tape une phrase
 
 1. `app.py` reçoit la phrase et la passe à `ia.py`.

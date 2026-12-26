@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>La base de données ne répond pas comme prévu</h1>
+<p>Vérifie que le conteneur Oracle est démarré et que <code>sql/01_schema.sql</code> a été exécuté.</p>
+<p><code>{{ detail }}</code></p>
+{% endblock %}

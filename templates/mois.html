@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block titre %}Karni, {{ mois|nom_mois }}{% endblock %}
+{% block contenu %}
+<form class="saisie" method="post" action="{{ url_for('analyser') }}">
+  <label for="phrase">Qu'est-ce que tu as payé ?</label>
+  <div class="saisie-ligne">
+    <input id="phrase" name="phrase" maxlength="500" autocomplete="off" autofocus
+           placeholder="kahwa 2dt w taxi 5dt">
+    <button>Ajouter</button>
+  </div>
+</form>
+
+<div class="mois">
+  <h1>{{ mois|nom_mois|capitalize }}</h1>
+  <p class="total">{{ total|dinars }} DT</p>
+  <p class="autres-mois">
+    <a href="{{ url_for('accueil', mois=precedent.strftime('%Y-%m')) }}">{{ precedent|nom_mois }}</a>
+    {% if mois < mois_actuel %}
+    <a href="{{ url_for('accueil', mois=suivant.strftime('%Y-%m')) }}">{{ suivant|nom_mois }}</a>
+    {% endif %}
+  </p>
+</div>
+
+{% for a in alertes %}
+<p class="alerte">{{ a.nom }} : {{ a.total|dinars }} DT pour un plafond de {{ a.plafond|dinars }} DT.
+  Dépassement de {{ (a.total - a.plafond)|dinars }} DT.</p>
+{% endfor %}
+
+<h2>Par catégorie</h2>
+<ul class="categories">
+  {% for t in totaux %}
+  {% set depasse = t.plafond and t.total > t.plafond %}
+  <li{% if depasse %} class="depasse"{% endif %}>
+    <span>{{ t.nom }}</span>
+    {% if t.plafond %}
+    <span class="barre"><i style="width: {{ [100, (100 * t.total / t.plafond)|round|int]|min }}%"></i></span>
+    {% else %}<span></span>{% endif %}
+    <span class="montant">{{ t.total|dinars }}</span>
+    <span class="plafond">{% if t.plafond %}sur {{ t.plafond|dinars }}{% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>
+
+<h2>Dépenses</h2>
+{% if depenses %}
+<ul class="depenses">
+  {% for d in depenses %}
+  <li>
+    <time datetime="{{ d.date_depense.strftime('%Y-%m-%d') }}">
+      {%- if loop.first or loop.previtem.date_depense != d.date_depense %}{{ d.date_depense.strftime('%d/%m') }}{% endif -%}
+    </time>
+    <span class="libelle">{{ d.libelle }} <small>{{ d.categorie }}</small></span>
+    <span class="montant">{{ d.montant|dinars }}</span>
+    <form method="post" action="{{ url_for('supprimer', id_depense=d.id_depense) }}">
+      <input type="hidden" name="mois" value="{{ mois.strftime('%Y-%m') }}">
+      <button class="discret" aria-label="Supprimer {{ d.libelle }}">Supprimer</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="vide">Aucune dépense ce mois-ci. Écris ta première phrase en haut de la page.</p>
+{% endif %}
+{% endblock %}

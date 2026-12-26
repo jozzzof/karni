@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titre %}Karni, plafonds{% endblock %}
+{% block contenu %}
+<h1>Plafonds par mois</h1>
+<p>Une alerte apparaît quand le total du mois dépasse le plafond. Laisse vide pour ne pas mettre de limite.</p>
+<form method="post">
+  <ul class="plafonds">
+    {% for c in categories %}
+    <li>
+      <label for="p{{ c.id_categorie }}">{{ c.nom }}</label>
+      <input id="p{{ c.id_categorie }}" name="plafond_{{ c.id_categorie }}" class="montant" inputmode="decimal"
+             value="{% if c.plafond %}{{ c.plafond|dinars }}{% endif %}">
+      <span>DT</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><button>Enregistrer</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titre %}Karni, vérifier{% endblock %}
+{% block contenu %}
+<h1>Vérifie avant d'enregistrer</h1>
+{% if phrase %}<p class="phrase">{{ phrase }}</p>{% endif %}
+
+<form method="post" action="{{ url_for('enregistrer') }}">
+  <input type="hidden" name="phrase" value="{{ phrase }}">
+  <div class="verifier">
+    <div class="entete" aria-hidden="true">
+      <span>Date</span><span>Dépense</span><span>Catégorie</span><span>Montant (DT)</span>
+    </div>
+    {% for l in lignes %}
+    <div class="ligne">
+      <input type="date" name="date" value="{{ l.date }}" required aria-label="Date, ligne {{ loop.index }}">
+      <input name="libelle" value="{{ l.libelle }}" maxlength="80"{% if l.a_completer and not l.libelle %} class="manque"{% endif %} aria-label="Dépense, ligne {{ loop.index }}">
+      <select name="id_categorie" aria-label="Catégorie, ligne {{ loop.index }}">
+        {% for c in categories %}
+        <option value="{{ c.id_categorie }}"{% if c.id_categorie == l.id_categorie %} selected{% endif %}>{{ c.nom }}</option>
+        {% endfor %}
+      </select>
+      <input name="montant" value="{{ l.montant }}" inputmode="decimal" class="montant{% if l.a_completer %} manque{% endif %}" aria-label="Montant en dinars, ligne {{ loop.index }}">
+    </div>
+    {% endfor %}
+  </div>
+  <p class="aide">Les lignes vides sont ignorées. Vide une ligne pour ne pas la garder.</p>
+  <p><button>Enregistrer</button> <a href="{{ url_for('accueil') }}">Annuler</a></p>
+</form>
+{% endblock %}

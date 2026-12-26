@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Karni{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+  <header>
+    <a class="nom" href="{{ url_for('accueil') }}">Karni</a>
+    <nav>
+      <a href="{{ url_for('accueil') }}">Le mois</a>
+      <a href="{{ url_for('plafonds') }}">Plafonds</a>
+    </nav>
+  </header>
+  {% for message in get_flashed_messages() %}
+  <p class="message" role="status">{{ message }}</p>
+  {% endfor %}
+  {% block contenu %}{% endblock %}
+</main>
+</body>
+</html>

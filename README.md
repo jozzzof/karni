@@ -58,7 +58,9 @@ L'application est sur http://127.0.0.1:5050
 python evaluation/evaluer.py
 ```
 
-Le script teste les 30 phrases de `evaluation/phrases.json`, affiche le pourcentage de bonnes réponses et écrit le détail dans un fichier CSV. Pour comparer un autre modèle : `python evaluation/evaluer.py gemini-3.8-flash`.
+Le script teste les 39 phrases de `evaluation/phrases.json`, affiche le pourcentage de bonnes réponses et écrit le détail dans un fichier CSV. Pour comparer un autre modèle : `python evaluation/evaluer.py gemini-3.8-flash`.
+
+Le fichier `evaluation/resultats_application.csv` contient les réponses obtenues dans l'application le 26 décembre 2026 : ces 39 phrases, plus une phrase avec « jeudi dernier », dont la bonne réponse dépend du jour du test.
 
 ## Limites
 

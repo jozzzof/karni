@@ -28,5 +28,14 @@
   {"phrase": "kahwa w croissant", "attendu": [[null, "Kahwa", 0]]},
   {"phrase": "jbedt 50dt mel banque", "attendu": []},
   {"phrase": "baba ba3athli 100dt", "attendu": []},
-  {"phrase": "sba7 el khir", "attendu": []}
+  {"phrase": "sba7 el khir", "attendu": []},
+  {"phrase": "3tit 20dt lel taxi w rja3li 8", "attendu": [[12, "Transport", 0]]},
+  {"phrase": "t3achina elbere7 b 45dt, 9samneha 3la 3", "attendu": [[15, "Restaurant", -1]]},
+  {"phrase": "9ahwa b alf w khamsmya", "attendu": [[1.5, "Kahwa", 0]]},
+  {"phrase": "dkhoul el match 10dt w sandwich 4500", "attendu": [[10, "Loisirs", 0], [4.5, "Restaurant", 0]]},
+  {"phrase": "bolt 7,200 mel gare lel dar", "attendu": [[7.2, "Transport", 0]]},
+  {"phrase": "chargeur téléphone 25dt", "attendu": [[25, "Autre", 0]]},
+  {"phrase": "2 kg tomates 3,200 w 1 kg batata 1800", "attendu": [[3.2, "Courses", 0], [1.8, "Courses", 0]]},
+  {"phrase": "abonnement bus 45 dt pour janvier", "attendu": [[45, "Transport", 0]]},
+  {"phrase": "7lib, 3dham w zebda : 14,650", "attendu": [[14.65, "Courses", 0]]}
 ]
